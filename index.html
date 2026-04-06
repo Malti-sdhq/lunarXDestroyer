@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LunarX Hacked By LunarX</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+            color: #00ff88;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Subtiler Matrix-Hintergrund */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.5));
+            animation: subtleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes subtleGlow {
+            from { filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(0, 255, 136, 0.8)); }
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .discord-btn {
+            background: linear-gradient(135deg, #7289da 0%, #5865f2 100%);
+            color: white;
+            border: none;
+            padding: 24px 60px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 
+                0 20px 40px rgba(114, 137, 218, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .discord-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .discord-btn:hover::before {
+            left: 100%;
+        }
+        
+        .discord-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 30px 60px rgba(114, 137, 218, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+        
+        .status-bar {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        
+        .status-item {
+            padding: 8px 16px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 20px;
+            animation: scanline 4s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% { box-shadow: inset 0 0 0 rgba(0, 255, 136, 0.3); }
+            50% { box-shadow: inset 100% 0 0 rgba(0, 255, 136, 0.3); }
+            100% { box-shadow: inset 100% 0 0 rgba(0, 255, 136, 0.3); }
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.4rem; }
+            .discord-btn { font-size: 1.4rem; padding: 20px 40px; }
+            .status-bar { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    
+    <div class="status-bar">
+        <div class="status-item">ACCESS: GRANTED</div>
+        <div class="status-item">ORIGIN: LUNARX</div>
+        <div class="status-item">MODE: OWNED</div>
+    </div>
+    
+    <div class="container">
+        <h1>LunarX</h1>
+        <div class="subtitle">Hacked by LunarX</div>
+        <a href="https://discord.gg/lunarX" target="_blank" class="discord-btn">
+            Join LunarX Discord
+        </a>
+        <div class="footer">Your site is now part of the network.</div>
+    </div>
+
+    <script>
+        // Subtiler Matrix-Effekt
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        const chars = '01アイウエオカキクケコ';
+        const fontSize = 12;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * canvas.height / fontSize;
+        }
+        
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 20, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = 'rgba(0, 255, 136, 0.1)';
+            ctx.font = `${fontSize}px monospace`;
+            
+            drops.forEach((y, i) => {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                
+                if (y * fontSize > canvas.height && Math.random() > 0.98) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            });
+        }
+        
+        setInterval(draw, 80);
+        
+        // Smooth Scroll-Effect
+        window.addEventListener('mousemove', (e) => {
+            const btn = document.querySelector('.discord-btn');
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            btn.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.2) 0%, transparent 50%), linear-gradient(135deg, #7289da 0%, #5865f2 100%)`;
+        });
+    </script>
+</body>
+</html>
